@@ -15,8 +15,6 @@
   /* top bar: menu, the room or hotel name, points */
   .hud { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; z-index: 3; }
   .hud > * { pointer-events: auto; }
-  .team { position: fixed; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none; background: var(--accent); color: #fff; font: 800 14px system-ui, sans-serif; padding: 3px 12px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.2); white-space: nowrap; }
-  .team[hidden] { display: none; }
   .btn { min-height: 52px; min-width: 52px; border: 0; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 19px; padding: 0 18px; box-shadow: 0 2px 8px rgba(0,0,0,.16); }
   #menu { padding: 0; font-size: 24px; flex: none; }
   .hud h1#title.squeeze { overflow-wrap: anywhere; }
@@ -29,6 +27,9 @@
   .hud.room h1#title { padding: 7px 10px; }
   .pill { display: flex; align-items: baseline; gap: 6px; min-height: 52px; box-sizing: border-box; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 17px; box-shadow: 0 4px 14px rgba(253,77,61,.4); white-space: nowrap; flex: none; }
   .pill b { font-size: 28px; line-height: 1; }
+  .pill .pts { display: flex; align-items: baseline; gap: 6px; }
+  .pill.team { flex-direction: column; align-items: flex-end; gap: 1px; padding: 6px 16px 7px; }
+  .pill.team small { font-size: 13px; font-weight: 700; opacity: .9; line-height: 1.1; }
   .pill.tight { padding: 9px 12px; gap: 4px; font-size: 14px; } .pill.tight b { font-size: 24px; } /* main.js fitTitle: room for a long title */
   .pill.bump { animation: bump .6s cubic-bezier(.2,1.6,.4,1); }
   @keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.25); } 100% { transform: scale(1); } }
@@ -231,7 +232,6 @@
   <h1 id="title"></h1>
   <span class="pill" id="points"></span>
 </div>
-<span class="team" id="team" hidden></span>
 <span class="status" id="status"></span>
 <div class="sheet" id="sheet"></div>
 <div class="modal" id="modal" hidden><div class="card" id="modalBody"></div></div>
@@ -242,7 +242,7 @@
 // (#k=…) or, when the game is reopened without the link, from the game's saved
 // state on this phone. Without the token the bundle can't be read, so the
 // webhook key and the claim-code hashes inside it stay private.
-const ITER = 100000, BIN = "site-b5fccc8a.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
+const ITER = 100000, BIN = "site-98da5246.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
 
 function savedState() {
   try { return JSON.parse(localStorage.getItem('techday-hotel-v1') || '{}'); } catch { return {}; }
