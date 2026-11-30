@@ -15,6 +15,8 @@
   /* top bar: menu, the room or hotel name, points */
   .hud { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; pointer-events: none; z-index: 3; }
   .hud > * { pointer-events: auto; }
+  .team { position: fixed; top: calc(66px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none; background: var(--accent); color: #fff; font: 800 14px system-ui, sans-serif; padding: 3px 12px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.2); white-space: nowrap; }
+  .team[hidden] { display: none; }
   .btn { min-height: 52px; min-width: 52px; border: 0; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 19px; padding: 0 18px; box-shadow: 0 2px 8px rgba(0,0,0,.16); }
   #menu { padding: 0; font-size: 24px; flex: none; }
   .hud h1#title.squeeze { overflow-wrap: anywhere; }
@@ -40,7 +42,6 @@
   .rooms { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   .rooms button { min-height: 48px; border: 0; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 17px; padding: 6px 16px 6px 12px; display: flex; gap: 6px; align-items: center; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
   .rooms button.done { background: var(--ink); color: #fff; }
-  .rooms button small { font-size: .78em; font-weight: 600; opacity: .65; }
   /* the whole hotel: smaller chips, "Enter code" as the last one, so the hotel gets the screen */
   .sheet.compact { gap: 6px; padding-top: 6px; }
   .sheet.compact .rooms { gap: 5px; }
@@ -230,6 +231,7 @@
   <h1 id="title"></h1>
   <span class="pill" id="points"></span>
 </div>
+<span class="team" id="team" hidden></span>
 <span class="status" id="status"></span>
 <div class="sheet" id="sheet"></div>
 <div class="modal" id="modal" hidden><div class="card" id="modalBody"></div></div>
@@ -240,7 +242,7 @@
 // (#k=…) or, when the game is reopened without the link, from the game's saved
 // state on this phone. Without the token the bundle can't be read, so the
 // webhook key and the claim-code hashes inside it stay private.
-const ITER = 100000, BIN = "site-2d126966.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
+const ITER = 100000, BIN = "site-55ddc8fe.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
 
 function savedState() {
   try { return JSON.parse(localStorage.getItem('techday-hotel-v1') || '{}'); } catch { return {}; }
