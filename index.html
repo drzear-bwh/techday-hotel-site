@@ -113,6 +113,9 @@
   .modal .poll-new .primary { width: auto; margin: 0; flex: none; }
   .modal .poll-msg { color: #b3361f; opacity: 1; font-weight: 600; margin: 4px 0; }
   .modal .poll { max-height: 42dvh; overflow-y: auto; margin-top: 8px; }
+  .modal .botq { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.12); }
+  .modal .botq h3 { margin: 0 0 8px; font-size: 1.05em; line-height: 1.3; }
+  .modal .botq textarea { width: 100%; box-sizing: border-box; font: inherit; resize: vertical; }
   .modal .vote { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 52px; border: 2px solid #ddd; border-radius: 14px; background: #fff; padding: 10px 14px; margin: 6px 0; font: 700 18px system-ui, sans-serif; color: var(--ink); text-align: left; }
   .modal .vote span { overflow-wrap: anywhere; }
   .modal .vote b { flex: none; font-size: 15px; font-weight: 700; opacity: .7; }
@@ -245,7 +248,7 @@
 // (#k=…) or, when the game is reopened without the link, from the game's saved
 // state on this phone. Without the token the bundle can't be read, so the
 // webhook key and the claim-code hashes inside it stay private.
-const ITER = 100000, BIN = "site-2969c51b.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
+const ITER = 100000, BIN = "site-8cd43550.bin", MSG = {"en":{"title":"Scan the QR code at Tech Day to play","body":"Grand Tech Hotel opens from the QR code on the screen at the start of Tech Day."},"sv":{"title":"Skanna QR-koden på Tech Day för att spela","body":"Grand Tech Hotel öppnas från QR-koden på skärmen i början av Tech Day."},"no":{"title":"Skann QR-koden på Tech Day for å spille","body":"Grand Tech Hotel åpnes fra QR-koden på skjermen i starten av Tech Day."},"da":{"title":"Scan QR-koden på Tech Day for at spille","body":"Grand Tech Hotel åbnes fra QR-koden på skærmen i starten af Tech Day."}};
 
 function savedState() {
   try { return JSON.parse(localStorage.getItem('techday-hotel-v1') || '{}'); } catch { return {}; }
